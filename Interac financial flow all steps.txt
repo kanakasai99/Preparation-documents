@@ -1,0 +1,924 @@
+1) POJO — models/InteracTransaction.java
+package models;
+
+public class InteracTransaction {
+
+    // --- Excel Input Fields ---
+    private String testCaseID;
+    private String cardType;
+    private String newCard;
+    private String txnType;                       // BM3:TxnType
+    private String txnFromAccount;                // BM3:TxnFromAccount
+    private String txnToAccount;                  // BM3:TxnToAccount
+    private String transactionAmount;             // BM4:TransactionAmount
+    private String txnDate;                       // BM7:TxnDate
+    private String systemTraceAudit;              // BM11:SystemTraceAudit
+    private String localTxnTime;                  // BM12:LocalTxnTime
+    private String localTxnDate;                  // BM13:LocalTxnDate
+    private String txnCaptureDate;                // BM17:TxnCaptureDate
+    private String cardAcceptorType;              // BM18:CardAcceptorType
+    private String pointOfEntryServiceModeCode;   // BM22:PointofEntryServiceModeCode
+    private String panSequenceNumber;             // BM23:PANSequenceNumber
+    private String track2;                        // BM35:Track2
+    private String retrievalReferenceNumber;      // BM37:RetrievalReferenceNumber
+    private String var1;                          // Var1
+    private String additionalPrivateData;         // BM48:AdditionalPrivateData
+    private String pin;                           // BM52:PIN
+    private String replacementAmount;             // BM95:ReplacementAmount
+    private String referenceTestStep;             // ReferenceTestStep
+    private String tamperCode;                    // TamperCode
+    private String cutOver;                       // CutOver
+
+    // --- UI Response Fields (captured after execution) ---
+    private String responseCode;      // e.g., "00"
+    private String rrn;               // from UI Log/Result
+    private String approvalCode;      // optional
+    private String responseMessage;   // optional
+
+    // --- Getters & Setters ---
+    public String getTestCaseID() { return testCaseID; }
+    public void setTestCaseID(String testCaseID) { this.testCaseID = testCaseID; }
+
+    public String getCardType() { return cardType; }
+    public void setCardType(String cardType) { this.cardType = cardType; }
+
+    public String getNewCard() { return newCard; }
+    public void setNewCard(String newCard) { this.newCard = newCard; }
+
+    public String getTxnType() { return txnType; }
+    public void setTxnType(String txnType) { this.txnType = txnType; }
+
+    public String getTxnFromAccount() { return txnFromAccount; }
+    public void setTxnFromAccount(String txnFromAccount) { this.txnFromAccount = txnFromAccount; }
+
+    public String getTxnToAccount() { return txnToAccount; }
+    public void setTxnToAccount(String txnToAccount) { this.txnToAccount = txnToAccount; }
+
+    public String getTransactionAmount() { return transactionAmount; }
+    public void setTransactionAmount(String transactionAmount) { this.transactionAmount = transactionAmount; }
+
+    public String getTxnDate() { return txnDate; }
+    public void setTxnDate(String txnDate) { this.txnDate = txnDate; }
+
+    public String getSystemTraceAudit() { return systemTraceAudit; }
+    public void setSystemTraceAudit(String systemTraceAudit) { this.systemTraceAudit = systemTraceAudit; }
+
+    public String getLocalTxnTime() { return localTxnTime; }
+    public void setLocalTxnTime(String localTxnTime) { this.localTxnTime = localTxnTime; }
+
+    public String getLocalTxnDate() { return localTxnDate; }
+    public void setLocalTxnDate(String localTxnDate) { this.localTxnDate = localTxnDate; }
+
+    public String getTxnCaptureDate() { return txnCaptureDate; }
+    public void setTxnCaptureDate(String txnCaptureDate) { this.txnCaptureDate = txnCaptureDate; }
+
+    public String getCardAcceptorType() { return cardAcceptorType; }
+    public void setCardAcceptorType(String cardAcceptorType) { this.cardAcceptorType = cardAcceptorType; }
+
+    public String getPointOfEntryServiceModeCode() { return pointOfEntryServiceModeCode; }
+    public void setPointOfEntryServiceModeCode(String pointOfEntryServiceModeCode) { this.pointOfEntryServiceModeCode = pointOfEntryServiceModeCode; }
+
+    public String getPanSequenceNumber() { return panSequenceNumber; }
+    public void setPanSequenceNumber(String panSequenceNumber) { this.panSequenceNumber = panSequenceNumber; }
+
+    public String getTrack2() { return track2; }
+    public void setTrack2(String track2) { this.track2 = track2; }
+
+    public String getRetrievalReferenceNumber() { return retrievalReferenceNumber; }
+    public void setRetrievalReferenceNumber(String retrievalReferenceNumber) { this.retrievalReferenceNumber = retrievalReferenceNumber; }
+
+    public String getVar1() { return var1; }
+    public void setVar1(String var1) { this.var1 = var1; }
+
+    public String getAdditionalPrivateData() { return additionalPrivateData; }
+    public void setAdditionalPrivateData(String additionalPrivateData) { this.additionalPrivateData = additionalPrivateData; }
+
+    public String getPin() { return pin; }
+    public void setPin(String pin) { this.pin = pin; }
+
+    public String getReplacementAmount() { return replacementAmount; }
+    public void setReplacementAmount(String replacementAmount) { this.replacementAmount = replacementAmount; }
+
+    public String getReferenceTestStep() { return referenceTestStep; }
+    public void setReferenceTestStep(String referenceTestStep) { this.referenceTestStep = referenceTestStep; }
+
+    public String getTamperCode() { return tamperCode; }
+    public void setTamperCode(String tamperCode) { this.tamperCode = tamperCode; }
+
+    public String getCutOver() { return cutOver; }
+    public void setCutOver(String cutOver) { this.cutOver = cutOver; }
+
+    public String getResponseCode() { return responseCode; }
+    public void setResponseCode(String responseCode) { this.responseCode = responseCode; }
+
+    public String getRrn() { return rrn; }
+    public void setRrn(String rrn) { this.rrn = rrn; }
+
+    public String getApprovalCode() { return approvalCode; }
+    public void setApprovalCode(String approvalCode) { this.approvalCode = approvalCode; }
+
+    public String getResponseMessage() { return responseMessage; }
+    public void setResponseMessage(String responseMessage) { this.responseMessage = responseMessage; }
+
+    @Override
+    public String toString() {
+        return "InteracTransaction{" +
+                "testCaseID='" + testCaseID + '\'' +
+                ", txnType='" + txnType + '\'' +
+                ", amount='" + transactionAmount + '\'' +
+                ", rrn='" + rrn + '\'' +
+                ", responseCode='" + responseCode + '\'' +
+                '}';
+    }
+}
+
+2) Excel Reader — utils/ExcelReader.java
+package utils;
+
+import models.InteracTransaction;
+import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+import java.io.FileInputStream;
+import java.util.*;
+
+public class ExcelReader {
+
+    /**
+     * Reads Excel rows (startRow..endRow, inclusive) into InteracTransaction POJOs.
+     * Row 0 must be the header row (with the exact column names).
+     */
+    public static List<InteracTransaction> readTransactions(
+            String filePath, String sheetName, int startRow, int endRow) throws Exception {
+
+        List<InteracTransaction> transactions = new ArrayList<>();
+        try (FileInputStream fis = new FileInputStream(filePath);
+             Workbook workbook = new XSSFWorkbook(fis)) {
+
+            Sheet sheet = workbook.getSheet(sheetName);
+            if (sheet == null) throw new RuntimeException("Sheet not found: " + sheetName);
+
+            // --- Map headers -> column indexes ---
+            Row headerRow = sheet.getRow(0);
+            if (headerRow == null) throw new RuntimeException("Header row missing in sheet " + sheetName);
+
+            Map<String, Integer> colIndex = new HashMap<>();
+            for (Cell cell : headerRow) {
+                colIndex.put(cell.getStringCellValue().trim(), cell.getColumnIndex());
+            }
+
+            DataFormatter fmt = new DataFormatter();
+
+            for (int i = startRow; i <= endRow; i++) {
+                Row row = sheet.getRow(i);
+                if (row == null) continue;
+
+                InteracTransaction txn = new InteracTransaction();
+                txn.setTestCaseID(val(row, colIndex.get("TestCaseID"), fmt));
+                txn.setCardType(val(row, colIndex.get("CardType"), fmt));
+                txn.setNewCard(val(row, colIndex.get("NewCard"), fmt));
+                txn.setTxnType(val(row, colIndex.get("BM3:TxnType"), fmt));
+                txn.setTxnFromAccount(val(row, colIndex.get("BM3:TxnFromAccount"), fmt));
+                txn.setTxnToAccount(val(row, colIndex.get("BM3:TxnToAccount"), fmt));
+                txn.setTransactionAmount(val(row, colIndex.get("BM4:TransactionAmount"), fmt));
+                txn.setTxnDate(val(row, colIndex.get("BM7:TxnDate"), fmt));
+                txn.setSystemTraceAudit(val(row, colIndex.get("BM11:SystemTraceAudit"), fmt));
+                txn.setLocalTxnTime(val(row, colIndex.get("BM12:LocalTxnTime"), fmt));
+                txn.setLocalTxnDate(val(row, colIndex.get("BM13:LocalTxnDate"), fmt));
+                txn.setTxnCaptureDate(val(row, colIndex.get("BM17:TxnCaptureDate"), fmt));
+                txn.setCardAcceptorType(val(row, colIndex.get("BM18:CardAcceptorType"), fmt));
+                txn.setPointOfEntryServiceModeCode(val(row, colIndex.get("BM22:PointofEntryServiceModeCode"), fmt));
+                txn.setPanSequenceNumber(val(row, colIndex.get("BM23:PANSequenceNumber"), fmt));
+                txn.setTrack2(val(row, colIndex.get("BM35:Track2"), fmt));
+                txn.setRetrievalReferenceNumber(val(row, colIndex.get("BM37:RetrievalReferenceNumber"), fmt));
+                txn.setVar1(val(row, colIndex.get("Var1"), fmt));
+                txn.setAdditionalPrivateData(val(row, colIndex.get("BM48:AdditionalPrivateData"), fmt));
+                txn.setPin(val(row, colIndex.get("BM52:PIN"), fmt));
+                txn.setReplacementAmount(val(row, colIndex.get("BM95:ReplacementAmount"), fmt));
+                txn.setReferenceTestStep(val(row, colIndex.get("ReferenceTestStep"), fmt));
+                txn.setTamperCode(val(row, colIndex.get("TamperCode"), fmt));
+                txn.setCutOver(val(row, colIndex.get("CutOver"), fmt));
+
+                transactions.add(txn);
+            }
+        }
+        return transactions;
+    }
+
+    private static String val(Row row, Integer col, DataFormatter fmt) {
+        if (col == null) return "";
+        Cell c = row.getCell(col);
+        return c == null ? "" : fmt.formatCellValue(c).trim();
+    }
+}
+
+3) Scenario Context — utils/ScenarioContext.java
+package utils;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class ScenarioContext {
+    private static final ThreadLocal<Map<String, Object>> CTX = ThreadLocal.withInitial(HashMap::new);
+
+    public static void set(String key, Object value) { CTX.get().put(key, value); }
+    public static Object get(String key) { return CTX.get().get(key); }
+    public static void clear() { CTX.get().clear(); }
+}
+
+4) Extent Manager — utils/ExtentManager.java
+package utils;
+
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.reporter.ExtentSparkReporter;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+public class ExtentManager {
+    private static ExtentReports extent;
+
+    public static ExtentReports getReporter() {
+        if (extent == null) {
+            String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+            String reportPath = "reports/Interac_Report_" + timestamp + ".html";
+            ExtentSparkReporter spark = new ExtentSparkReporter(reportPath);
+            spark.config().setDocumentTitle("Interac POS Automation");
+            spark.config().setReportName("Interac POS Runs");
+            extent = new ExtentReports();
+            extent.attachReporter(spark);
+        }
+        return extent;
+    }
+}
+
+5) Hooks — hooks/Hooks.java
+package hooks;
+
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import io.github.bonigarcia.wdm.WebDriverManager;
+import utils.ExtentManager;
+import utils.ScenarioContext;
+
+public class Hooks {
+
+    public static WebDriver driver;
+    public static ExtentReports extent;
+    // Put the current row's test inside a ThreadLocal so parallel runs are OK
+    private static final ThreadLocal<ExtentTest> TEST_TL = new ThreadLocal<>();
+    public static ExtentTest getTest() { return TEST_TL.get(); }
+    public static void setTest(ExtentTest t) { TEST_TL.set(t); }
+
+    @Before
+    public void setUp() {
+        extent = ExtentManager.getReporter();
+        if (driver == null) {
+            WebDriverManager.chromedriver().setup();
+            driver = new ChromeDriver();
+            driver.manage().window().maximize();
+        }
+    }
+
+    @After
+    public void tearDown() {
+        ScenarioContext.clear();
+        extent.flush();
+        // If you want to close browser after each Scenario, uncomment:
+        // if (driver != null) { driver.quit(); driver = null; }
+    }
+}
+
+6) Selenium PageObject — pages/InteracPage.java
+
+Replace the locator IDs/XPaths with your real simulator values.
+
+package pages;
+
+import models.InteracTransaction;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+public class InteracPage {
+
+    private final WebDriver driver;
+    private final WebDriverWait wait;
+
+    // Base URL (adjust)
+    private static final String BASE_URL = "http://localhost:8080/idp";
+
+    public InteracPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait  = new WebDriverWait(driver, Duration.ofSeconds(20));
+    }
+
+    public void launchSimulator() {
+        driver.get(BASE_URL);
+    }
+
+    // --- Example locators (change to real ones) ---
+    private By cardTypeInput = By.id("cardType");
+    private By newCardInput = By.id("newCard");
+    private By txnTypeInput = By.id("txnType");
+    private By fromAccountInput = By.id("txnFromAccount");
+    private By toAccountInput = By.id("txnToAccount");
+    private By amountInput = By.id("transactionAmount");
+    private By stanInput = By.id("systemTraceAudit");
+    private By rrnInput = By.id("retrievalReferenceNumber");
+    private By pinInput = By.id("pin");
+    private By replacementAmountInput = By.id("replacementAmount");
+    private By additionalPrivateDataInput = By.id("additionalPrivateData");
+
+    private By submitButton = By.id("submitTxn");
+
+    // Response area (Log/Result page)
+    private By responseCodeText = By.id("responseCode");
+    private By rrnText = By.id("rrn");
+    private By responseMessageText = By.id("responseMessage");
+    private By approvalCodeText = By.id("approvalCode");
+
+    public void fillTransactionForm(InteracTransaction txn) {
+        set(cardTypeInput, txn.getCardType());
+        set(newCardInput, txn.getNewCard());
+        set(txnTypeInput, txn.getTxnType());
+        set(fromAccountInput, txn.getTxnFromAccount());
+        set(toAccountInput, txn.getTxnToAccount());
+        set(amountInput, txn.getTransactionAmount());
+        set(stanInput, txn.getSystemTraceAudit());
+        set(rrnInput, txn.getRetrievalReferenceNumber());
+        set(pinInput, txn.getPin());
+        set(replacementAmountInput, txn.getReplacementAmount());
+        set(additionalPrivateDataInput, txn.getAdditionalPrivateData());
+    }
+
+    public void submitTransaction() {
+        wait.until(ExpectedConditions.elementToBeClickable(submitButton)).click();
+    }
+
+    public boolean verifyTransactionProcessed() {
+        // simple rule: response code visible & equals "00"
+        String rc = wait.until(ExpectedConditions.visibilityOfElementLocated(responseCodeText)).getText().trim();
+        return "00".equals(rc);
+    }
+
+    public void captureResponse(InteracTransaction txn) {
+        String rc  = wait.until(ExpectedConditions.visibilityOfElementLocated(responseCodeText)).getText().trim();
+        String rrn = wait.until(ExpectedConditions.visibilityOfElementLocated(rrnText)).getText().trim();
+
+        txn.setResponseCode(rc);
+        txn.setRrn(rrn);
+
+        try {
+            String msg = driver.findElement(responseMessageText).getText().trim();
+            txn.setResponseMessage(msg);
+        } catch (NoSuchElementException ignored) {}
+
+        try {
+            String appr = driver.findElement(approvalCodeText).getText().trim();
+            txn.setApprovalCode(appr);
+        } catch (NoSuchElementException ignored) {}
+    }
+
+    private void set(By locator, String value) {
+        if (value == null || value.isEmpty()) return;
+        WebElement el = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+        el.clear();
+        el.sendKeys(value);
+    }
+}
+
+7) DB Utils — utils/DBUtils.java
+package utils;
+
+import java.sql.*;
+
+public class DBUtils {
+
+    // TODO: put your real DB connection details here
+    private static final String DB_URL      = "jdbc:oracle:thin:@//HOST:1521/SERVICE";
+    private static final String DB_USER     = "USERNAME";
+    private static final String DB_PASSWORD = "PASSWORD";
+
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+    }
+
+    public static void close(Connection c, Statement s, ResultSet r) {
+        try { if (r != null) r.close(); } catch (Exception ignored) {}
+        try { if (s != null) s.close(); } catch (Exception ignored) {}
+        try { if (c != null) c.close(); } catch (Exception ignored) {}
+    }
+}
+
+8) DB Validator — validators/DBValidator.java
+package validators;
+
+import models.InteracTransaction;
+import utils.DBUtils;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class DBValidator {
+
+    public static class Result {
+        public boolean passed;
+        public String details;
+        public String dbRrn;
+        public String dbRespCode;
+        public String dbMti;
+        public String dbDialogProtocol;
+        public String dbTranLocalDateTime;
+        public String dbStipInd;
+        public String dbDpanToken;
+        public String dbTransOpenInd;
+        public String dbAppIdentifier;
+        public String dbCardNumber;
+        public String dbOperationType;
+    }
+
+    /**
+     * Validate DB row in jnl_acq against the UI-captured values.
+     * Core assertion: RRN & Response Code match.
+     * Other columns are fetched and included in details (optional checks can be added).
+     */
+    public static Result validateAndGet(InteracTransaction txn) {
+        Result res = new Result();
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+
+        try {
+            conn = DBUtils.getConnection();
+            String sql =
+                    "SELECT rrn, respcode, mti, dialog_protocol, tranlocaldatetime, " +
+                    "stipind, dpantoken, transopenind, applicationidentifier, " +
+                    "cardnumber, operationtype " +
+                    "FROM jnl_acq WHERE rrn = ?";
+
+            ps = conn.prepareStatement(sql);
+            ps.setString(1, txn.getRrn());
+            rs = ps.executeQuery();
+
+            if (!rs.next()) {
+                res.passed = false;
+                res.details = "No DB record found for RRN: " + txn.getRrn();
+                return res;
+            }
+
+            res.dbRrn = rs.getString("rrn");
+            res.dbRespCode = rs.getString("respcode");
+            res.dbMti = rs.getString("mti");
+            res.dbDialogProtocol = rs.getString("dialog_protocol");
+            res.dbTranLocalDateTime = rs.getString("tranlocaldatetime");
+            res.dbStipInd = rs.getString("stipind");
+            res.dbDpanToken = rs.getString("dpantoken");
+            res.dbTransOpenInd = rs.getString("transopenind");
+            res.dbAppIdentifier = rs.getString("applicationidentifier");
+            res.dbCardNumber = rs.getString("cardnumber");
+            res.dbOperationType = rs.getString("operationtype");
+
+            // Normalize RC (e.g., "0" -> "00")
+            String uiRC = normalizeRC(txn.getResponseCode());
+            String dbRC = normalizeRC(res.dbRespCode);
+
+            List<String> mismatches = new ArrayList<>();
+            if (!safeEquals(txn.getRrn(), res.dbRrn)) {
+                mismatches.add("RRN mismatch (UI=" + txn.getRrn() + ", DB=" + res.dbRrn + ")");
+            }
+            if (!safeEquals(uiRC, dbRC)) {
+                mismatches.add("ResponseCode mismatch (UI=" + uiRC + ", DB=" + dbRC + ")");
+            }
+
+            res.passed = mismatches.isEmpty();
+            res.details = mismatches.isEmpty()
+                    ? "RRN & ResponseCode match. DB MTI=" + res.dbMti + ", DialogProtocol=" + res.dbDialogProtocol +
+                      ", LocalDT=" + res.dbTranLocalDateTime + ", STIP=" + res.dbStipInd +
+                      ", DPAN=" + res.dbDpanToken + ", OpenInd=" + res.dbTransOpenInd +
+                      ", AID=" + res.dbAppIdentifier + ", Card=" + res.dbCardNumber +
+                      ", OpType=" + res.dbOperationType
+                    : String.join("; ", mismatches);
+
+        } catch (Exception e) {
+            res.passed = false;
+            res.details = "DB error: " + e.getMessage();
+        } finally {
+            DBUtils.close(conn, ps, rs);
+        }
+        return res;
+    }
+
+    public static boolean validateTransaction(InteracTransaction txn) {
+        return validateAndGet(txn).passed;
+    }
+
+    private static boolean safeEquals(String a, String b) {
+        if (a == null) a = "";
+        if (b == null) b = "";
+        return a.trim().equals(b.trim());
+    }
+
+    private static String normalizeRC(String rc) {
+        if (rc == null) return "";
+        rc = rc.trim();
+        if (rc.length() == 1) return "0" + rc;
+        return rc;
+    }
+}
+
+9) Step Definitions — stepdefinitions/InteracSteps.java
+
+This respects your Feature’s steps.
+
+When: read Excel → put list into context
+
+And: iterate rows, create one Extent test per row → fill/submit → capture UI → store
+
+Then: ensure all rows processed successfully (RC present and equals “00”)
+
+And (DB): validate every row against DB
+
+package stepdefinitions;
+
+import com.aventstack.extentreports.ExtentTest;
+import hooks.Hooks;
+import io.cucumber.java.en.*;
+import models.InteracTransaction;
+import org.junit.Assert;
+import pages.InteracPage;
+import utils.ExcelReader;
+import utils.ScenarioContext;
+import validators.DBValidator;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class InteracSteps {
+
+    private final InteracPage interacPage;
+
+    public InteracSteps() {
+        this.interacPage = new InteracPage(Hooks.driver);
+    }
+
+    @Given("I launch the IDP simulator")
+    public void i_launch_the_idp_simulator() {
+        interacPage.launchSimulator();
+        // Optional: a parent test for the scenario (children tests will be per row)
+        ExtentTest parent = Hooks.getTest();
+        if (parent == null) {
+            Hooks.setTest(Hooks.extent.createTest("Interac POS Transactions"));
+        }
+        Hooks.getTest().info("✅ IDP Simulator launched");
+    }
+
+    @When("I enter details from {string} rows {int} to {int}")
+    public void i_enter_details_from_rows(String sheetName, Integer startRow, Integer endRow) {
+        try {
+            String filePath = "src/test/resources/testdata/InteracData.xlsx";
+            List<InteracTransaction> txns =
+                    ExcelReader.readTransactions(filePath, sheetName, startRow, endRow);
+
+            // Save list in context to use in later steps
+            ScenarioContext.set("txnsList", txns);
+            Hooks.getTest().info("📄 Loaded " + txns.size() + " rows from Excel (" + sheetName + " " + startRow + "–" + endRow + ")");
+        } catch (Exception e) {
+            Hooks.getTest().fail("❌ Excel read failure: " + e.getMessage());
+            throw new RuntimeException(e);
+        }
+    }
+
+    @And("I submit an Interac transaction")
+    public void i_submit_an_interac_transaction() {
+        @SuppressWarnings("unchecked")
+        List<InteracTransaction> txns = (List<InteracTransaction>) ScenarioContext.get("txnsList");
+        if (txns == null || txns.isEmpty()) {
+            throw new IllegalStateException("No transactions in context. Did the Excel step run?");
+        }
+
+        // We'll collect which rows passed UI processing
+        List<InteracTransaction> processed = new ArrayList<>();
+
+        for (InteracTransaction txn : txns) {
+            // Create a child test: one Excel row = one Extent test
+            ExtentTest rowTest = Hooks.extent.createTest("TestCaseID: " + txn.getTestCaseID())
+                    .assignCategory("Interac POS");
+            Hooks.setTest(rowTest);
+
+            rowTest.info("📝 Request → " + txn.toString());
+
+            // Fill and submit
+            interacPage.fillTransactionForm(txn);
+            interacPage.submitTransaction();
+
+            // Capture response (RRN, RC) into POJO
+            interacPage.captureResponse(txn);
+            rowTest.info("📥 UI Response → RRN=" + txn.getRrn() + ", RC=" + txn.getResponseCode());
+
+            processed.add(txn);
+        }
+
+        ScenarioContext.set("processedTxns", processed);
+    }
+
+    @Then("the transaction should be processed successfully")
+    public void the_transaction_should_be_processed_successfully() {
+        @SuppressWarnings("unchecked")
+        List<InteracTransaction> processed = (List<InteracTransaction>) ScenarioContext.get("processedTxns");
+        if (processed == null || processed.isEmpty()) {
+            throw new IllegalStateException("Nothing processed yet. Run submit step first.");
+        }
+
+        boolean allOk = true;
+        for (InteracTransaction txn : processed) {
+            boolean ok = txn.getResponseCode() != null && txn.getResponseCode().trim().equals("00");
+            if (ok) {
+                Hooks.extent.createTest("Processed: " + txn.getTestCaseID()).pass("✅ RC=00 for RRN " + txn.getRrn());
+            } else {
+                Hooks.extent.createTest("Processed: " + txn.getTestCaseID()).fail("❌ RC!=00 (RC=" + txn.getResponseCode() + ") for RRN " + txn.getRrn());
+            }
+            allOk &= ok;
+        }
+
+        Assert.assertTrue("One or more transactions did not return RC=00", allOk);
+    }
+
+    @And("I capture the RRN and Result Code from DB")
+    public void i_capture_the_rrn_and_result_code_from_db() {
+        @SuppressWarnings("unchecked")
+        List<InteracTransaction> processed = (List<InteracTransaction>) ScenarioContext.get("processedTxns");
+        if (processed == null || processed.isEmpty()) {
+            throw new IllegalStateException("Nothing processed yet. Run submit step first.");
+        }
+
+        boolean allValid = true;
+
+        for (InteracTransaction txn : processed) {
+            DBValidator.Result res = DBValidator.validateAndGet(txn);
+
+            if (res.passed) {
+                Hooks.extent.createTest("DB: " + txn.getTestCaseID())
+                        .pass("✅ DB match for RRN=" + txn.getRrn() + " | RC(UI)=" + txn.getResponseCode() + " | RC(DB)=" + res.dbRespCode +
+                              " | MTI=" + res.dbMti + " | " + res.details);
+            } else {
+                Hooks.extent.createTest("DB: " + txn.getTestCaseID())
+                        .fail("❌ DB validation failed for RRN=" + txn.getRrn() + " → " + res.details);
+            }
+            allValid &= res.passed;
+        }
+
+        Assert.assertTrue("One or more DB validations failed", allValid);
+    }
+}
+
+10) Your Feature file (already fine)
+
+No change needed. Your Scenario will run once per row-range, but Extent will show one test per Excel row.
+
+How it runs (step-by-step)
+
+Given: opens simulator.
+
+When: reads Excel rows (e.g., 1–5) → stores list in context.
+
+And: loops each row: creates Extent test → fills form → submits → captures UI RRN/RC → stores in context.
+
+Then: asserts all processed rows have RC=00.
+
+And: for every row, DB is queried with RRN → RC compared → details logged → asserts all pass.
+
+Notes / Places to customize
+
+Locators in InteracPage → replace with your simulator’s actual id / name / xpath.
+
+DB connection in DBUtils → set host/service/user/pwd.
+
+Report path in ExtentManager if you want a fixed location.
+
+Success rule in verifyTransactionProcessed() or the Then step if your simulator uses a different success marker.
+
+If you want, I can tailor the locators and the DB SQL to your exact environment once you share the field IDs or a sample page HTML snippet.
+
+You said:
+give me the extent rport that looks like
+ChatGPT said:
+
+Perfect 👍 I’ll show you how the ExtentReport will look with your setup (1 test = 1 Excel row → TestCaseID in report).
+
+📊 Example Extent Report Output
+
+When you run your feature file, Extent will generate an HTML report (say, target/extent-report.html).
+Here’s how it will look in structure:
+
+Dashboard View
+
+Total Tests: 5
+
+Passed: 4
+
+Failed: 1
+
+Categories: Interac POS
+
+Test-wise View
+
+TestCaseID: TC001
+Category → Interac POS
+
+INFO: 📝 Request Data → {CardType=Debit, Amount=1000, RRN=123456789012}
+
+INFO: 📥 UI Response → RRN: 123456789012, ResponseCode: 00
+
+PASS: ✅ DB Validation Passed → RRN: 123456789012
+
+TestCaseID: TC002
+Category → Interac POS
+
+INFO: 📝 Request Data → {CardType=Credit, Amount=500, RRN=987654321000}
+
+INFO: 📥 UI Response → RRN: 987654321000, ResponseCode: 05
+
+FAIL: ❌ DB Validation Failed → RRN: 987654321000
+
+TestCaseID: TC003
+Category → Interac POS
+
+INFO: 📝 Request Data → {CardType=Debit, Amount=2500, RRN=654321789456}
+
+INFO: 📥 UI Response → RRN: 654321789456, ResponseCode: 00
+
+PASS: ✅ DB Validation Passed → RRN: 654321789456
+
+🎨 Report Features
+
+Each Excel row shows up as a separate test (named by TestCaseID).
+
+Logs include:
+
+Request Data (from Excel → POJO)
+
+UI Response (captured from Simulator page)
+
+DB Validation (Pass/Fail)
+
+Categories allow filtering (e.g., only show Interac POS).
+
+Dashboard shows summary (Passed/Failed count).
+
+package utils;
+
+import Driver.WebDriverFactory;
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+
+import java.io.File;
+import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+public class ScreenshotUtils {
+
+    // Folder where screenshots will be stored
+    private static final String SCREENSHOT_FOLDER =
+            System.getProperty("user.dir") + "/test-output/screenshots/";
+
+    /**
+     * Captures screenshot and returns RELATIVE path for Extent report linking.
+     */
+    public static String captureScreenshot(String scenarioName) {
+        WebDriver driver = WebDriverFactory.getDriver();
+        File src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+
+        String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+        String fileName = "screenshot_" + scenarioName + "_" + timestamp + ".png";
+
+        File destFile = new File(SCREENSHOT_FOLDER + fileName);
+
+        try {
+            FileUtils.copyFile(src, destFile);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        // Relative path from Extent report HTML (inside test-output/ExtentReport) to screenshots folder
+        return "../screenshots/" + fileName;
+    }
+
+    public static byte[] getScreenshotBytes() {
+        WebDriver driver = WebDriverFactory.getDriver();
+        return ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+    }
+}
+
+
+package hooks;
+
+import Driver.WebDriverFactory;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
+import io.cucumber.java.*;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import utils.ConfigReader;
+import utils.ExtentSparkReporterManager;
+import utils.LogInitializer;
+import utils.ScreenshotUtils;
+
+import java.io.File;
+import java.time.Duration;
+import java.util.Properties;
+
+public class ApplicationHooks {
+
+    private ConfigReader configReader;
+    private Properties prop;
+
+    // Thread-safe ExtentTest (for parallel execution support)
+    private static ThreadLocal<ExtentTest> extentTest = new ThreadLocal<>();
+
+    // ========= Extent Report Setup =========
+    @BeforeAll
+    public static void setupReport() {
+        LogInitializer.initializeLogger();
+        ExtentSparkReporterManager.getInstance(); // Initialize Extent report
+    }
+
+    // ========= Config + Browser Launch =========
+    @Before(order = 0)
+    public void loadConfig() {
+        configReader = new ConfigReader();
+        prop = configReader.init_prop();
+    }
+
+    @Before(order = 1)
+    public void launchBrowser(Scenario scenario) {
+        // Get browser name (System property > config file)
+        String browserName = System.getProperty("browser", prop.getProperty("browser"));
+
+        // Initialize WebDriver
+        WebDriverFactory.init_Driver(browserName);
+        WebDriverFactory.getDriver()
+                .manage()
+                .timeouts()
+                .implicitlyWait(Duration.ofSeconds(10));
+
+        // Create Extent test for scenario
+        ExtentTest test = ExtentSparkReporterManager.getInstance()
+                .createTest("Scenario: " + scenario.getName());
+        extentTest.set(test);
+
+        extentTest.get().log(Status.INFO,
+                "🚀 Started scenario: " + scenario.getName() + " on browser: " + browserName);
+    }
+
+    // ========= Capture Results (Pass/Fail) =========
+    @After(order = 1)
+    public void captureResult(Scenario scenario) {
+        String scenarioName = scenario.getName().replaceAll(" ", "_");
+
+        if (scenario.isFailed()) {
+            // Take screenshot & save to folder
+            String screenshotPath = ScreenshotUtils.captureScreenshot(scenarioName);
+            String relPath = "../screenshots/" + new File(screenshotPath).getName();
+
+            // Log failure in Extent report with screenshot
+            extentTest.get().fail("❌ Scenario failed: " + scenario.getName());
+            extentTest.get().addScreenCaptureFromPath(relPath);
+
+            // Attach screenshot also in Cucumber report
+            byte[] screenshotBytes = ((TakesScreenshot) WebDriverFactory.getDriver())
+                    .getScreenshotAs(OutputType.BYTES);
+            scenario.attach(screenshotBytes, "image/png", "Failure Screenshot");
+
+        } else {
+            extentTest.get().pass("✅ Scenario passed: " + scenario.getName());
+        }
+    }
+
+    // ========= Browser Close =========
+    @After(order = 0)
+    public void closeBrowser() {
+        WebDriverFactory.quitDriver();
+    }
+
+    // ========= Final Report Flush =========
+    @AfterAll
+    public static void tearDownReport() {
+        ExtentSparkReporterManager.getInstance().flush();
+    }
+
+    // Getter (useful for PageObjects/Steps to log into Extent directly)
+    public static ExtentTest getExtentTest() {
+        return extentTest.get();
+    }
+}

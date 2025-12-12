@@ -1,0 +1,28 @@
+Manual testing
+SQL
+Java programs
+Selenium
+Cucumber bdd
+testng
+GIT
+API testing -postman
+Jenkins
+
+Rest Assured -- need to learn
+
+Postman Collection Examples
+1. Transaction Processing Collection
+POST /transactions - Submit new transaction
+GET /transactions/{rrn} - Check transaction status
+POST /transactions/{rrn}/reversal - Reverse transaction
+
+2. Card Validation Collection
+POST /cards/validate - Validate card details
+GET /cards/{cardNumber}/status - Check card status
+POST /cards/tokenize - Tokenize card number
+
+
+3. Database Validation Collection
+GET /db/transactions/{rrn} - Query transaction in DB
+GET /db/error-codes/{resultCode} - Get error description
+GET /db/reconciliation - Reconciliation reports

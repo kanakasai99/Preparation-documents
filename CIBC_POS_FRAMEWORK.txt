@@ -1,0 +1,301 @@
+CIBC POS TRANSACTIONS
+
+	We have three types of debit cards
+1. Interac debit cards
+2. Visa debit cards
+3. Simplii new bin debit cards
+
+we are doing interac transactions with interac debit cards which are for domestic transactions only ie with in the canada
+in interac transaction we have interac website
+
+where we can do different types of transactions
+1. financial transactions
+      |_normal financial transaction
+      |			|_purchase
+      |			|_return
+      |			|_pre authorization request
+      |			|_pre authorization completion
+      |			|_purchase adjustment credit
+      |			|_return adjustment debit
+      |			|_reversals
+      |
+      |
+      |
+      |_transit financial transactions
+      |			|_Service before authentication(SBA)-only contactless and tokenized trnxs nly
+      |					-SBA_Purchase
+      |					-SBA_pre auth request
+      |					-SBA_pre auth completion
+      |					-SBA_reversals
+      |			|_Store and forward(SAF)--contact(chip), contactless , tokenized and ppr as conatct
+      |					-SAF_Purchase
+      |					-SAF_pre auth request
+      |					-SAF_pre auth completion
+      |					-SAF_reversals 
+      |			|_Resubmit
+      |					-SBA_Purchase
+      |					-SBA_pre auth request
+      |			|_CNP_Refund
+      |					-Return
+      |					                                 
+      |     
+      |_tokenized financial transaction
+			|_TK_purchase
+			|_TK_return
+			|_TK_pre authorization request
+			|_TK_pre authorization completion
+			|_TK_purchase adjustment credit
+			|_TK_return adjustment debit
+			|_TK_reversals
+      |_tokenized transit financial transaction
+      |
+      |			|_Service before authentication(SBA)-only contactless and tokenized trnxs nly
+      |					-SBA_TK_Purchase
+      |					-SBA_TK_pre auth request
+      |					-SBA_TK_pre auth completion
+      |					-SBA_TK_reversals
+      |			|_Store and forward(SAF)--contact(chip), contactless , tokenized and ppr as conatct
+      |					-SAF_TK_Purchase
+      |					-SAF_TK_pre auth request
+      |					-SAF_TK_pre auth completion
+      |					-SAF_TK_reversals 
+      |			|_Resubmit
+      |					-SBA_TK_Purchase
+      |					-SBA_TK_pre auth request
+      |			|_CNP_Refund
+      |					-TK_Return
+      |					                                 
+
+2. Non financial transaction
+      |_provisioning transaction
+         |_apple_wallet
+              |_green provisioning
+              |_yellow cc provisiong
+	      |_yellow otp provisiong
+              |_red provisioning
+              |_LCM_resume
+              |_LCM_suspend
+              |_LCM_delete
+         |_google_wallet
+              |_green provisioning
+              |_yellow cc provisiong
+	      |_yellow otp provisiong
+              |_red provisioning
+              |_LCM_resume
+              |_LCM_suspend
+              |_LCM_delete
+         |_samsung wallet
+              |_green provisioning
+              |_yellow cc provisiong
+	      |_yellow otp provisiong
+              |_red provisioning
+              |_LCM_resume
+              |_LCM_suspend
+              |_LCM_delete
+
+
+2. Visa transactions can be done in visa website where we can do both domestic and international transactions
+
+in visa we have different types of transactions
+
+Visa transactions
+1. financial transaction
+           |_Purchase
+	   |_Manual_cash
+           |_Quasi cash
+	   |_Preauthorization request	   
+           |_Preauthorization completion
+	   |_Debit adjustment
+           |_Credit adjustment
+	   |_Merchandise Return
+           |_Account funding transfer
+	   |_Original credit transaction
+	   |_Account verification
+           |_Address verification
+	   |_Balance enquiry
+
+
+2. Non financial transaction
+      |_provisioning transaction
+         |_apple_wallet
+              |_green provisioning
+              |_yellow cc provisiong
+	      |_yellow otp provisiong
+              |_red provisioning
+              |_LCM_resume
+              |_LCM_suspend
+              |_LCM_delete
+         |_google_wallet
+              |_green provisioning
+              |_yellow cc provisiong
+	      |_yellow otp provisiong
+              |_red provisioning
+              |_LCM_resume
+              |_LCM_suspend
+              |_LCM_delete
+         |_samsung wallet
+              |_green provisioning
+              |_yellow cc provisiong
+	      |_yellow otp provisiong
+              |_red provisioning
+              |_LCM_resume
+              |_LCM_suspend
+              |_LCM_delete
+
+Mastercard transctions can be done with simplii new cards where we can do domestic and international transactions
+ we can do different types of transactions with simplii new bin cards
+through master card website we can do only financials transactions and non financial trnsactionnot tokenized transactions
+Financial transactions
+		|_final auth
+		|_undefined auth
+		|_pre auth
+		|_ecom final auth
+		|_ecom undefined auth
+		|_ecom pre auth
+		|_Incremental final auth
+		|_Incremental pre auth
+		|_Incremental undefined auth
+		|_full reversals
+		|_partial reversals
+		|_AFD
+		|_Refund auth
+		|_Charge back 
+		|_Address verification scenarios(AVS)
+
+Non Financial transactions
+		|_Account status inquiry(ASI)		
+
+
+We have two types of transactions
+
+card present -chip
+	     -contactless(tap)
+	     -Mag
+
+card not present -tokenizatio
+                 -Ecom online
+
+
+Interac transaction flow --hit the url of interac simulator--> redirect according to environment-get the data from excel where it contains type of transaction,cardtype,trnxs from acc and to account, point of entry service mode(pos entry mode), pan sequence number, track 2 data(45064454885221=26115454545500001/52062254885221=26115454545500001  where 45064454885221-card number and 2611 is the expiry date), pin number...-check if keys available  in keys configration file and take the crpto gram keys from that file-- after providing the fileds in respective webelements -- click on execute run button,--check log from low viewer --it contaiins rrn number-- from that rrn number we will check in db whether the result code--00 or other result code-- if it other result code -- we will chcheck in result code table for the error description--log that description in extent rport so that particular transction with the help of rrn we will find that transaction failure issue.
+
+
+
+Visa transaction flow--hit the url of visa simulator--redirecting according to environment -- redirect according to environment-get the data from excel where it contains type of transaction,cardtype,trnxs from acc and to account, point of entry service mode(pos entry mode), pan sequence number, track 2 data(45064454885221D26115454545500001 where 45064454885221-card number and 2611 is the expiry date), pin number...-check if keys available  in keys configration file and take the clear keys from that file-- after providing the fileds in respective webelements -- click on execute run button,--check log from low viewer --it contaiins rrn number-- from that rrn number we will check in db whether the result code--00 or other result code-- if it other result code -- we will chcheck in result code table for the error description--log that description in extent rport so that particular transction with the help of rrn we will find that transaction failure issue.
+
+
+MasterCardsimulator--hit the url of master-- redirect according to environment-get the data from excel where it contains type of transaction,cardtype,trnxs from acc and to account, point of entry service mode(pos entry mode), pan sequence number, track 2 data(52062254885221=26115454545500001 where 45064454885221-card number and 2611 is the expiry date), pin number,rrn -here we only provide ...-check if keys available  in keys configration file and take the crpto gram keys from that file-- after providing the fileds in respective webelements -- click on execute run button,--check log from low viewer --it contaiins rrn number-- here we only provide thr rrn with random number not the system generated , we will provide along with excel data--from that rrn number we will check in db whether the result code--00 or other result code-- if it other result code -- we will chcheck in result code table for the error description--log that description in extent rport so that particular transction with the help of rrn we will find that transaction failure issue.
+
+
+CIBC-POS-Automation/
+│
+├── src
+│   ├── main
+│   │   ├── java
+│   │   │   └── com.cibc.automation
+│   │   │       ├── base
+│   │   │       │   ├── BasePage.java           # WebDriver setup/teardown
+│   │   │       │   ├── DBManager.java          # HP NonStop DB connection + query
+│   │   │       │   ├── KeyRangeResolver.java   # Finds keys based on expiry
+│   │   │       │   └── ConfigManager.java      # Reads from properties file
+│   │   │       ├── Driver
+│   │   │       │   └── WebDriverfactory.java 
+│   │   │       │ 
+│   │   │       ├── Hooks
+│   │   │       │   └── ApplicationHooks.java
+│   │   │       │
+│   │   │       │  
+│   │   │       ├── pages                      # Page Object Model classes
+│   │   │       │   ├── IDP_Simulator
+│   │   │       │   ├─────IDPLoginPage.java
+│   │   │       │   ├─────IDPTransactionPage.java    # UI for entering txn
+│   │   │       │   └─────IDPLogPage.java
+│   │   │       │   │
+│   │   │       │   ├── VISO_Simulator
+│   │   │       │   ├─────VisoLoginPage.java
+│   │   │       │   ├─────VisoTransactionPage.java    # UI for entering txn
+│   │   │       │   └─────VisoLogPage.java
+│   │   │       │   │
+│   │   │       │   ├── I2C_Simulator
+│   │   │       │   ├─────I2CLoginPage.java
+│   │   │       │   ├─────I2CTransactionPage.java    # UI for entering txn
+│   │   │       │   └─────I2CLogPage.java
+│   │   │       │   
+│   │   │       ├── utils
+│   │   │       │   ├── ExcelReader.java     # Reads Excel/CSV test data
+│   │   │       │   ├── LoggerInitialzer.java
+│   │   │       │   ├── DBUtils.java
+│   │   │       │   ├── ScreenshotUtils.java
+│   │   │       │   ├── Configreader.java
+│   │   │       │   └── ExtentSparkReportManager.java
+│   │   │       │
+│   │   │       └── POJO
+│   │   │           ├── TransactionData.java    # POJO for txn details
+│   │   │           └── DBResult.java           # POJO for DB validation result
+│   │   │
+│   │   │
+│   ├── test
+│   │   ├── java
+│   │   │   └── com.cibc.automation.tests
+│   │   │       ├── runners
+│   │   │       │   └── FailedTestRunner.java  
+│   │   │       │   └── TestNGCucumberRunner.java        # Cucumber TestNG runner
+│   │   │       │
+│   │   │       └── stepdefinitions
+│   │   │           ├── IDPTransactionSteps.java   # Step defs for txn execution
+│   │   │           ├── DBValidationSteps.java  # Step defs for DB validation
+│   │   │           ├── I2CTransactionSteps.java
+│   │   │           └── VisoTransactionSteps.java
+│   │   │           
+│   │   │
+│   │   │── resources
+│   │   │    │── features
+│   │   │    │    ├── interac_transactions.feature
+│   │   │    │    ├── visa_transactions.feature
+│   │   │    │    ├── mastercard_transactions.feature
+│   │   │    │    └── negative_scenarios.feature
+│   │   │    │
+│   │   │    │── Config
+│   │   │    │    ├── Config.properties
+│   │   │    │    └── Clearkeys.properties
+│   │   │    │
+│   │   │    └── TestData
+│   │   │        └── Interac_Financials.xlsx
+│   │   │        └── VisaNet_Financials.xlsx
+│   │   │        └── MAS_Financials.xlsx
+│   │   │
+│   │   │
+│   │   │───extent.properties
+│   │   │───log4j.properties
+│   │   │───spark-config.xml
+│   │   │
+│   │   │
+│── target
+│   │   │
+│── test-ouput
+│   │   │──ExtentReport
+│   │   │       └── Extent-spark.html
+│   │   │──Log
+│   │   │   └──log_20250812-132745.log
+│   │   │  
+│   │   │──screenshot
+│   │   │   └──screenshot_20250812-132745.log
+│   │   │  
+│   │   │──Spark-report
+│   │   │   └──spark-report_20250812-132745.log
+│   │   │        
+│   │   │──failedrerun.txt
+│   │   │  
+│── failedrerun.xml
+│── pom.xml
+└── testng.xml
+
+
+https://interviews.accenture.com/?CID=C13001298&APPID=JOB_APPLICATION-3-25491536
+
+
+
+
+
+
+
+

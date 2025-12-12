@@ -1,0 +1,7 @@
+🔹 End-to-End Sequence
+
+ExcelReader → Read test data into InteracTransaction.
+Selenium PageObject (InteracPage) → Fill and submit form.
+Capture UI Response → Store RRN & Response Code in POJO.
+DB Validation  → Cross-check with backend DB.
+Reporting → ExtentReports  with request & response info.

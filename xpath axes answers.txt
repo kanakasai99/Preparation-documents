@@ -1,0 +1,48 @@
+
+
+
+1. 
+//span[contains(text(),'Samsung Galaxy S')]/ancestor::div[@class="puisg-col-inner"]/descendant::span[@class="a-price-whole"]
+
+2. 
+//span[@class="a-price-whole" and text()='14,499']/ancestor::div[@class="puisg-col-inner"]/descendant::a[@class="a-link-normal s-line-clamp-2 s-link-style a-text-normal"] or 
+//span[@class="a-price-whole" and text()='14,499']/ancestor::div[@class="puisg-col-inner"]/descendant::a/h2/span
+
+
+3. //div[@class="YBLJE4"]/ancestor::div[@class="_3sdu8W emupdz"]/descendant::span[contains(text(),'Two Wheelers')]
+
+4. //div[@class="form-group"]/descendant::input[@id='saturday']
+
+5.//div[contains(text(),'Apple iPhone ')]/ancestor::div[@class="yKfJKb row"]/descendant::span[@class="Y1HWO0"]
+
+6.//span[starts-with(text(),'Haier 165 L')]/ancestor::div[@class="puisg-col-inner"]/descendant::button[text()='Add to cart']
+
+7.//tr[td[3][text()='Selenium']]/td[4] or //td[contains(text(),'Mukesh')]/parent::tr/child::td[3]
+
+8. //table[@name="BookTable"]/descendant::tr/td[3]
+
+9.//input[@class="form-check-input" and @id='male']
+
+10. //span[@class="plp-price__integer" and text()<1000]/ancestor::div[@class="plp-mastercard__item plp-mastercard__price "]/descendant::span[@class="notranslate plp-price-module__product-name"]
+
+11. open flipcart
+products which are only few products--//div[contains(text(),'Only few left')]/ancestor::div[@class="slAVV4"]/child::a[@class="wjcEIp"]
+
+
+//div[@class='UzRoYO CmflSf' and (contains(text(),'Bestseller')) or (starts-with(text(),"Flipkart's"))]
+
+| Axis                 | Direction | What it selects                               |
+| -------------------- | --------- | --------------------------------------------- |
+| `following`          | Forward   | All nodes after the current node (any depth)  |
+| `following-sibling`  | Forward   | Sibling nodes after current node              |
+| `preceding`          | Backward  | All nodes before the current node (any depth) |
+| `preceding-sibling`  | Backward  | Sibling nodes before current node             |
+| `ancestor`           | Up        | All parent nodes                              |
+| `parent`             | Up        | Immediate parent only                         |
+| `descendant`         | Down      | All child nodes (any depth)                   |
+| `child`              | Down      | Immediate children only                       |
+| `self`               | Current   | The node itself                               |
+| `descendant-or-self` | Down      | Node + all its descendants                    |
+| `ancestor-or-self`   | Up        | Node + all its ancestors                      |
+
+

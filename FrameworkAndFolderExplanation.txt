@@ -1,0 +1,192 @@
+Explain your framework
+CIBC-POS-Automation/
+│
+├── src
+│   ├── main
+│   │   ├── java
+│   │   │   └── com.cibc.automation
+│   │   │       ├── base
+│   │   │       │   ├── BasePage.java           # WebDriver setup/teardown
+│   │   │       │   ├── DBManager.java          # HP NonStop DB connection + query
+│   │   │       │   ├── KeyRangeResolver.java   # Finds keys based on expiry
+│   │   │       │   └── ConfigManager.java      # Reads from properties file
+│   │   │       ├── Driver
+│   │   │       │   └── WebDriverfactory.java 
+│   │   │       │ 
+│   │   │       ├── Hooks
+│   │   │       │   └── ApplicationHooks.java
+│   │   │       │
+│   │   │       │  
+│   │   │       ├── pages                      # Page Object Model classes
+│   │   │       │   ├── IDP_Simulator
+│   │   │       │   ├─────IDPLoginPage.java
+│   │   │       │   ├─────IDPTransactionPage.java    # UI for entering txn
+│   │   │       │   └─────IDPLogPage.java
+│   │   │       │   │
+│   │   │       │   ├── VISO_Simulator
+│   │   │       │   ├─────VisoLoginPage.java
+│   │   │       │   ├─────VisoTransactionPage.java    # UI for entering txn
+│   │   │       │   └─────VisoLogPage.java
+│   │   │       │   │
+│   │   │       │   ├── I2C_Simulator
+│   │   │       │   ├─────I2CLoginPage.java
+│   │   │       │   ├─────I2CTransactionPage.java    # UI for entering txn
+│   │   │       │   └─────I2CLogPage.java
+│   │   │       │   
+│   │   │       ├── utils
+│   │   │       │   ├── ExcelReader.java     # Reads Excel/CSV test data
+│   │   │       │   ├── LoggerInitialzer.java
+│   │   │       │   ├── ScreenshotUtils.java
+│   │   │       │   └── ExtentSparkReportManager.java
+│   │   │       │   └── ScenarioContext.java
+│   │   │       │   └── DBUtils.java
+│   │   │       │   └── DBValidator.java
+│   │   │       │
+│   │   │       └── POJO
+│   │   │           ├── TransactionData.java    # POJO for txn details
+│   │   │           └── DBResult.java           # POJO for DB validation result
+│   │   │
+│   │   │
+│   ├── test
+│   │   ├── java
+│   │   │   └── com.cibc.automation.tests
+│   │   │       ├── runners
+│   │   │       │   └── FailedTestRunner.java  
+│   │   │       │   └── TestNGCucumberRunner.java        # Cucumber TestNG runner
+│   │   │       │
+│   │   │       └── stepdefinitions
+│   │   │           ├── IDPFinancialSteps.java   # Step defs for txn execution
+│   │   │           ├── DBValidationSteps.java  # Step defs for DB validation
+│   │   │           ├── I2CTransactionSteps.java
+│   │   │           └── VisoTransactionSteps.java
+│   │   │           
+│   │   │
+│   │   │── resources
+│   │   │    │── features
+│   │   │    │    ├── interac_transactions.feature
+│   │   │    │    ├── visa_transactions.feature
+│   │   │    │    ├── mastercard_transactions.feature
+│   │   │    │    └── negative_scenarios.feature
+│   │   │    │
+│   │   │    │── Config
+│   │   │    │    ├── Config.properties
+│   │   │    │    └── Clearkeys.properties
+│   │   │    │
+│   │   │    └── TestData
+│   │   │        └── Interac_Financials.xlsx
+│   │   │        └── VisaNet_Financials.xlsx
+│   │   │        └── MAS_Financials.xlsx
+│   │   │
+│   │   │
+│   │   │───extent.properties
+│   │   │───log4j.properties
+│   │   │───spark-config.xml
+│   │   │
+│   │   │
+│── target
+│   │   │
+│── test-ouput
+│   │   │──ExtentReport
+│   │   │       └── Extent-spark.html
+│   │   │──Log
+│   │   │   └──log_20250812-132745.log
+│   │   │  
+│   │   │──screenshot
+│   │   │   └──screenshot_20250812-132745.log
+│   │   │  
+│   │   │──Spark-report
+│   │   │   └──spark-report_20250812-132745.log
+│   │   │        
+│   │   │──failedrerun.txt
+│   │   │  
+│── failedrerun.xml
+│── pom.xml
+└── testng.xml
+
+💬 “Our framework is a hybrid automation framework built with Selenium, Cucumber, and TestNG, designed specifically for POS transaction simulation testing (Interac, Visa, MasterCard). The structure is modular and follows Page Object Model with utility layers.”
+
+🔹 1. Base Layer (com.cibc.automation.base)
+
+BasePage → sets up and tears down WebDriver.
+DBManager → connects to the HP NonStop DB to validate transactions using RRN.
+KeyRangeResolver → retrieves crypto/clear keys based on expiry.
+ConfigManager → central configuration management.
+👉 This ensures reusability and environment independence.
+
+🔹 2. Driver & Hooks
+
+WebDriverFactory → cross-browser WebDriver initialization.
+ApplicationHooks → before/after hooks for scenario setup (launching browser, DB cleanup, screenshots on failure).
+
+🔹 3. Pages (POM classes)
+
+Separate Page Objects for each simulator:
+IDP_Simulator (Interac)
+VISO_Simulator (Visa)
+I2C_Simulator (MasterCard)
+Each has LoginPage, TransactionPage, and LogPage.
+👉 This separation makes it easy to maintain simulator-specific fields (like Interac crypto keys, Visa clear keys, MasterCard manual RRN).
+👉 But the execution flow is consistent across simulators.
+
+🔹 4. Utils
+
+ExcelReader → fetches test data from different Excel files (Interac_Financials.xlsx, VisaNet_Financials.xlsx, MAS_Financials.xlsx).
+DBUtils → query wrapper for validation.
+ExtentSparkReportManager → centralized reporting.
+LoggerInitializer & ScreenshotUtils → logging and debugging.
+
+🔹 5. POJO Layer
+
+TransactionData → holds test data from Excel.
+DBResult → stores DB query results.
+
+👉 Makes the framework more object-oriented and readable.
+
+🔹 6. Test Layer (step definitions + runners)
+Separate step definition classes per simulator (IDPTransactionSteps, VisoTransactionSteps, I2CTransactionSteps).
+DB validation handled in a shared step definition class.
+
+TestNGCucumberRunner → integrates Cucumber with TestNG.
+FailedTestRunner → re-runs only failed scenarios.
+
+🔹 7. Resources
+
+features/ → BDD feature files (interac_transactions.feature, visa_transactions.feature, etc.).
+Config/ → property files for environment configs and clear keys.
+TestData/ → Excel files with simulator-specific data.
+
+🔹 8. Reports & Logs
+
+ExtentReport → generates Spark HTML report after execution.
+Logs → Log4j for debugging.
+Screenshot → captures failed scenario screenshots.
+failedrerun.txt + failedrerun.xml → ensures failed tests are rerun.
+
+
+
+
+
+
+Feature: Interac POS Transactions
+  As a QA
+  I want to execute Interac POS transactions
+  So that I can validate results in DB and logs
+
+  Background:
+    Given I launch the IDP simulator
+
+  @Smoke @Interac
+  Scenario Outline: Interac Financial Transaction
+    When I enter details from "<SheetName>" rows "<StartRow>" to "<EndRow>"
+    And I submit an Interac transaction
+    Then the transaction should be processed successfully
+    And I capture the RRN and Result Code from DB
+
+  Examples:
+    | SheetName   | StartRow | EndRow |
+    | InteracData | 1        | 5      |
+    | InteracData | 50       | 100    |
+
+
+
+

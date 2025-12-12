@@ -1,0 +1,616 @@
+Feature: Interac POS Transactions
+  As a QA
+  I want to execute Interac POS transactions
+  So that I can validate results in DB and logs
+
+  Background:
+    Given I launch the IDP simulator
+
+  @Smoke @Interac
+  Scenario Outline: Interac Financial Transaction
+    When I enter details from "<SheetName>" rows "<StartRow>" to "<EndRow>"
+    And I submit an Interac transaction
+    Then the transaction should be processed successfully
+    And I capture the RRN and Result Code from DB
+
+  Examples:
+    | SheetName   | StartRow | EndRow |
+    | InteracData | 1        | 5      |
+    | InteracData | 50       | 100    |
+
+----------------------------------------------------------------------------------
+✅ Step Definitions for your Feature
+package stepdefinitions;
+
+import io.cucumber.java.en.*;
+import pages.InteracPage;
+import utils.ExcelReader;
+import utils.DBUtils;
+import utils.ExtentManager;
+import com.aventstack.extentreports.ExtentTest;
+
+import java.util.List;
+import java.util.Map;
+
+public class InteracSteps {
+
+    private InteracPage interacPage = new InteracPage();
+    private ExtentTest test;
+
+    @Given("I launch the IDP simulator")
+    public void i_launch_the_idp_simulator() {
+        // Launch simulator/browser
+        interacPage.launchSimulator();
+        test = ExtentManager.getReporter().createTest("Interac POS Transactions");
+        test.info("✅ IDP Simulator launched");
+    }
+@When("I enter details from {string} rows {int} to {int}")
+public void i_enter_details_from_rows(String sheetName, Integer startRow, Integer endRow) {
+    String filePath = "src/test/resources/testdata/InteracData.xlsx";
+
+    // Read Excel rows into POJOs
+    List<InteracTransaction> transactions = ExcelReader.getTransactions(filePath, sheetName, startRow, endRow);
+
+    for (InteracTransaction txn : transactions) {
+        // Start a new Extent test for each row
+        Hooks.test = Hooks.extent.createTest("TestCaseID: " + txn.getTestCaseID())
+            .assignCategory("Interac POS");
+
+        Hooks.test.info("📝 Request Data → " + txn.toString());
+
+        // Store POJO in context
+        ScenarioContext.set("currentTxn", txn);
+
+        // Fill & submit form
+        interacPage.fillTransactionForm(txn);
+        interacPage.submitTransaction();
+
+        // Capture UI response
+        interacPage.captureResponse(txn);
+        Hooks.test.info("📥 UI Response → RRN: " + txn.getRrn() + ", ResponseCode: " + txn.getResponseCode());
+
+        // Validate DB
+        boolean isValid = DBValidator.validateTransaction(txn);
+
+        if (isValid) {
+            Hooks.test.pass("✅ DB Validation Passed → RRN: " + txn.getRrn());
+        } else {
+            Hooks.test.fail("❌ DB Validation Failed → RRN: " + txn.getRrn());
+        }
+    }
+}
+
+
+
+    @And("I submit an Interac transaction")
+    public void i_submit_an_interac_transaction() {
+        interacPage.submitTransaction();
+        test.pass("📤 Transaction submitted successfully");
+    }
+
+    @Then("the transaction should be processed successfully")
+    public void the_transaction_should_be_processed_successfully() {
+        boolean status = interacPage.verifyTransactionStatus();
+        if (status) {
+            test.pass("✅ Transaction processed successfully in UI");
+        } else {
+            test.fail("❌ Transaction failed in UI");
+        }
+    }
+
+  @Then("I capture the RRN and Result Code from DB")
+public void i_capture_the_rrn_and_result_code_from_db() {
+    // Get current transaction POJO from context
+    InteracTransaction txn = (InteracTransaction) ScenarioContext.get("currentTxn");
+
+    boolean isValid = DBValidator.validateTransaction(txn);
+
+    if (isValid) {
+        Hooks.test.log(Status.PASS, 
+            "✅ DB Validation Passed for TestCaseID: " + txn.getTestCaseID() + 
+            " | RRN: " + txn.getRrn() + 
+            " | ResponseCode: " + txn.getResponseCode());
+    } else {
+        Hooks.test.log(Status.FAIL, 
+            "❌ DB Validation Failed for TestCaseID: " + txn.getTestCaseID() + 
+            " | RRN: " + txn.getRrn() + 
+            " | ResponseCode: " + txn.getResponseCode());
+    }
+}
+
+
+🔹 Explanation of Steps
+
+@Given → Launch simulator
+Opens your simulator/website. Starts an Extent test.
+
+@When → Enter details from Excel (row range)
+Uses ExcelReader.getData(file, sheetName, startRow, endRow) → returns list of rows.
+For each row, fills simulator fields (interacPage.fillTransactionForm()).
+
+@And → Submit transaction
+Submits the form.
+
+@Then → Verify UI result
+Checks simulator’s confirmation message.
+
+@And → Capture RRN + DB Validation
+Takes RRN (from Excel or simulator), queries DB (DBUtils.getTransactionResult(rrn)), validates result code.
+Reports results in Extent Report.
+---------------------------------------------------------------------------------------------------------------------
+🔹 Excel Fields (Headers)
+
+TestCaseID
+CardType
+NewCard
+BM3:TxnType
+BM3:TxnFromAccount
+BM3:TxnToAccount
+BM4:TransactionAmount
+BM7:TxnDate
+BM11:SystemTraceAudit
+BM12:LocalTxnTime
+BM13:LocalTxnDate
+BM17:TxnCaptureDate
+BM18:CardAcceptorType
+BM22:PointofEntryServiceModeCode
+BM23:PANSequenceNumber
+BM35:Track2
+BM37:RetrievalReferenceNumber
+Var1
+BM48:AdditionalPrivateData
+BM52:PIN
+BM95:ReplacementAmount
+ReferenceTestStep
+TamperCode
+CutOver
+
+🔹 End-to-End Sequence
+
+ExcelReader → Read test data into InteracTransaction.
+Selenium PageObject (InteracPage) → Fill and submit form.
+Capture UI Response → Store RRN & Response Code in POJO.
+DB Validation  → Cross-check with backend DB.
+Reporting → ExtentReports / Allure with request & response info.
+
+🔹 Execution Flow (with row ranges)
+
+Step: When I enter details from "<SheetName>" rows "<StartRow>" to "<EndRow>"
+Read the sheet (InteracData)
+Loop through rows StartRow → EndRow
+Create InteracTransaction POJOs
+
+Step: And I submit an Interac transaction
+For each POJO, call Selenium PageObject → fill form → submit
+
+Step: Then the transaction should be processed successfully
+Capture UI response (RRN, Response Code)
+Store in POJO
+
+Step: And I capture the RRN and Result Code from DB
+Query DB using RRN from POJO
+Compare DB vs simulator response
+----------------------------------------------------------------------------------------------
+import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import java.io.FileInputStream;
+import java.util.*;
+import models.InteracTransaction;
+
+public class ExcelReader {
+
+    public static List<InteracTransaction> readTransactions(
+            String filePath, String sheetName, int startRow, int endRow) throws Exception {
+
+        List<InteracTransaction> transactions = new ArrayList<>();
+
+        FileInputStream fis = new FileInputStream(filePath);
+        Workbook workbook = new XSSFWorkbook(fis);
+        Sheet sheet = workbook.getSheet(sheetName);
+
+        // --- First row is header ---
+        Row headerRow = sheet.getRow(0);
+        Map<String, Integer> colIndex = new HashMap<>();
+        for (Cell cell : headerRow) {
+            colIndex.put(cell.getStringCellValue().trim(), cell.getColumnIndex());
+        }
+
+        for (int i = startRow; i <= endRow; i++) {
+            Row row = sheet.getRow(i);
+            if (row == null) continue;
+
+            InteracTransaction txn = new InteracTransaction();
+
+            txn.setTestCaseID(getCellValue(row, colIndex.get("TestCaseID")));
+            txn.setCardType(getCellValue(row, colIndex.get("CardType")));
+            txn.setNewCard(getCellValue(row, colIndex.get("NewCard")));
+            txn.setTxnType(getCellValue(row, colIndex.get("BM3:TxnType")));
+            txn.setTxnFromAccount(getCellValue(row, colIndex.get("BM3:TxnFromAccount")));
+            txn.setTxnToAccount(getCellValue(row, colIndex.get("BM3:TxnToAccount")));
+            txn.setTransactionAmount(getCellValue(row, colIndex.get("BM4:TransactionAmount")));
+            txn.setTxnDate(getCellValue(row, colIndex.get("BM7:TxnDate")));
+            txn.setSystemTraceAudit(getCellValue(row, colIndex.get("BM11:SystemTraceAudit")));
+            txn.setLocalTxnTime(getCellValue(row, colIndex.get("BM12:LocalTxnTime")));
+            txn.setLocalTxnDate(getCellValue(row, colIndex.get("BM13:LocalTxnDate")));
+            txn.setTxnCaptureDate(getCellValue(row, colIndex.get("BM17:TxnCaptureDate")));
+            txn.setCardAcceptorType(getCellValue(row, colIndex.get("BM18:CardAcceptorType")));
+            txn.setPointOfEntryServiceModeCode(getCellValue(row, colIndex.get("BM22:PointofEntryServiceModeCode")));
+            txn.setPanSequenceNumber(getCellValue(row, colIndex.get("BM23:PANSequenceNumber")));
+            txn.setTrack2(getCellValue(row, colIndex.get("BM35:Track2")));
+            txn.setRetrievalReferenceNumber(getCellValue(row, colIndex.get("BM37:RetrievalReferenceNumber")));
+            txn.setVar1(getCellValue(row, colIndex.get("Var1")));
+            txn.setAdditionalPrivateData(getCellValue(row, colIndex.get("BM48:AdditionalPrivateData")));
+            txn.setPin(getCellValue(row, colIndex.get("BM52:PIN")));
+            txn.setReplacementAmount(getCellValue(row, colIndex.get("BM95:ReplacementAmount")));
+            txn.setReferenceTestStep(getCellValue(row, colIndex.get("ReferenceTestStep")));
+            txn.setTamperCode(getCellValue(row, colIndex.get("TamperCode")));
+            txn.setCutOver(getCellValue(row, colIndex.get("CutOver")));
+
+            transactions.add(txn);
+        }
+
+        workbook.close();
+        fis.close();
+        return transactions;
+    }
+
+    private static String getCellValue(Row row, Integer colIndex) {
+        if (colIndex == null) return "";
+        Cell cell = row.getCell(colIndex);
+        if (cell == null) return "";
+
+        switch (cell.getCellType()) {
+            case STRING: return cell.getStringCellValue().trim();
+            case NUMERIC:
+                if (DateUtil.isCellDateFormatted(cell)) {
+                    return cell.getDateCellValue().toString();
+                } else {
+                    return String.valueOf((long) cell.getNumericCellValue());
+                }
+            case BOOLEAN: return String.valueOf(cell.getBooleanCellValue());
+            case FORMULA: return cell.getCellFormula();
+            default: return "";
+        }
+    }
+}
+
+
+*****-----------------------------------------------------------------------------------
+package models;
+
+public class InteracTransaction {
+
+    // --- Excel Input Fields ---
+    private String testCaseID;
+    private String cardType;
+    private String newCard;
+    private String txnType;
+    private String txnFromAccount;
+    private String txnToAccount;
+    private String transactionAmount;
+    private String txnDate;
+    private String systemTraceAudit;
+    private String localTxnTime;
+    private String localTxnDate;
+    private String txnCaptureDate;
+    private String cardAcceptorType;
+    private String pointOfEntryServiceModeCode;
+    private String panSequenceNumber;
+    private String track2;
+    private String retrievalReferenceNumber;
+    private String var1;
+    private String additionalPrivateData;
+    private String pin;
+    private String replacementAmount;
+    private String referenceTestStep;
+    private String tamperCode;
+    private String cutOver;
+
+    // --- UI Response Fields (captured after execution) ---
+    private String responseCode;    
+    private String rrn;             
+    private String approvalCode;    
+    private String responseMessage; 
+
+    // --- Getters & Setters (Generated) ---
+    public String getTestCaseID() { return testCaseID; }
+    public void setTestCaseID(String testCaseID) { this.testCaseID = testCaseID; }
+
+    public String getCardType() { return cardType; }
+    public void setCardType(String cardType) { this.cardType = cardType; }
+
+    public String getNewCard() { return newCard; }
+    public void setNewCard(String newCard) { this.newCard = newCard; }
+
+    public String getTxnType() { return txnType; }
+    public void setTxnType(String txnType) { this.txnType = txnType; }
+
+    public String getTxnFromAccount() { return txnFromAccount; }
+    public void setTxnFromAccount(String txnFromAccount) { this.txnFromAccount = txnFromAccount; }
+
+    public String getTxnToAccount() { return txnToAccount; }
+    public void setTxnToAccount(String txnToAccount) { this.txnToAccount = txnToAccount; }
+
+    public String getTransactionAmount() { return transactionAmount; }
+    public void setTransactionAmount(String transactionAmount) { this.transactionAmount = transactionAmount; }
+
+    public String getTxnDate() { return txnDate; }
+    public void setTxnDate(String txnDate) { this.txnDate = txnDate; }
+
+    public String getSystemTraceAudit() { return systemTraceAudit; }
+    public void setSystemTraceAudit(String systemTraceAudit) { this.systemTraceAudit = systemTraceAudit; }
+
+    public String getLocalTxnTime() { return localTxnTime; }
+    public void setLocalTxnTime(String localTxnTime) { this.localTxnTime = localTxnTime; }
+
+    public String getLocalTxnDate() { return localTxnDate; }
+    public void setLocalTxnDate(String localTxnDate) { this.localTxnDate = localTxnDate; }
+
+    public String getTxnCaptureDate() { return txnCaptureDate; }
+    public void setTxnCaptureDate(String txnCaptureDate) { this.txnCaptureDate = txnCaptureDate; }
+
+    public String getCardAcceptorType() { return cardAcceptorType; }
+    public void setCardAcceptorType(String cardAcceptorType) { this.cardAcceptorType = cardAcceptorType; }
+
+    public String getPointOfEntryServiceModeCode() { return pointOfEntryServiceModeCode; }
+    public void setPointOfEntryServiceModeCode(String pointOfEntryServiceModeCode) { this.pointOfEntryServiceModeCode = pointOfEntryServiceModeCode; }
+
+    public String getPanSequenceNumber() { return panSequenceNumber; }
+    public void setPanSequenceNumber(String panSequenceNumber) { this.panSequenceNumber = panSequenceNumber; }
+
+    public String getTrack2() { return track2; }
+    public void setTrack2(String track2) { this.track2 = track2; }
+
+    public String getRetrievalReferenceNumber() { return retrievalReferenceNumber; }
+    public void setRetrievalReferenceNumber(String retrievalReferenceNumber) { this.retrievalReferenceNumber = retrievalReferenceNumber; }
+
+    public String getVar1() { return var1; }
+    public void setVar1(String var1) { this.var1 = var1; }
+
+    public String getAdditionalPrivateData() { return additionalPrivateData; }
+    public void setAdditionalPrivateData(String additionalPrivateData) { this.additionalPrivateData = additionalPrivateData; }
+
+    public String getPin() { return pin; }
+    public void setPin(String pin) { this.pin = pin; }
+
+    public String getReplacementAmount() { return replacementAmount; }
+    public void setReplacementAmount(String replacementAmount) { this.replacementAmount = replacementAmount; }
+
+    public String getReferenceTestStep() { return referenceTestStep; }
+    public void setReferenceTestStep(String referenceTestStep) { this.referenceTestStep = referenceTestStep; }
+
+    public String getTamperCode() { return tamperCode; }
+    public void setTamperCode(String tamperCode) { this.tamperCode = tamperCode; }
+
+    public String getCutOver() { return cutOver; }
+    public void setCutOver(String cutOver) { this.cutOver = cutOver; }
+
+    public String getResponseCode() { return responseCode; }
+    public void setResponseCode(String responseCode) { this.responseCode = responseCode; }
+
+    public String getRrn() { return rrn; }
+    public void setRrn(String rrn) { this.rrn = rrn; }
+
+    public String getApprovalCode() { return approvalCode; }
+    public void setApprovalCode(String approvalCode) { this.approvalCode = approvalCode; }
+
+    public String getResponseMessage() { return responseMessage; }
+    public void setResponseMessage(String responseMessage) { this.responseMessage = responseMessage; }
+
+    @Override
+    public String toString() {
+        return "InteracTransaction{" +
+                "testCaseID='" + testCaseID + '\'' +
+                ", txnType='" + txnType + '\'' +
+                ", amount='" + transactionAmount + '\'' +
+                ", rrn='" + rrn + '\'' +
+                ", responseCode='" + responseCode + '\'' +
+                '}';
+    }
+}
+
+---------------------------------------------------------------------------------------------
+package pageclasses;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
+import models.InteracTransaction;
+
+public class InteracPage {
+
+    private WebDriver driver;
+    private WebDriverWait wait;
+
+    public InteracPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+    }
+
+    // --- Locators (replace with your actual HTML IDs/XPaths) ---
+    private By cardTypeInput = By.id("cardType");
+    private By newCardInput = By.id("newCard");
+    private By txnTypeInput = By.id("txnType");
+    private By fromAccountInput = By.id("txnFromAccount");
+    private By toAccountInput = By.id("txnToAccount");
+    private By amountInput = By.id("transactionAmount");
+    private By stanInput = By.id("systemTraceAudit");
+    private By rrnInput = By.id("retrievalReferenceNumber");
+    private By pinInput = By.id("pin");
+    private By replacementAmountInput = By.id("replacementAmount");
+    private By additionalPrivateDataInput = By.id("additionalPrivateData");
+
+    private By submitButton = By.id("submitTxn");
+
+    // Response locators (result page)
+    private By responseCodeText = By.id("responseCode");
+    private By rrnText = By.id("rrn");
+
+    // --- Actions ---
+
+    /**
+     * Fill transaction form using POJO
+     */
+    public void fillTransactionForm(InteracTransaction txn) {
+        setText(cardTypeInput, txn.getCardType());
+        setText(newCardInput, txn.getNewCard());
+        setText(txnTypeInput, txn.getTxnType());
+        setText(fromAccountInput, txn.getTxnFromAccount());
+        setText(toAccountInput, txn.getTxnToAccount());
+        setText(amountInput, txn.getTransactionAmount());
+        setText(stanInput, txn.getSystemTraceAudit());
+        setText(rrnInput, txn.getRetrievalReferenceNumber());
+        setText(pinInput, txn.getPin());
+        setText(replacementAmountInput, txn.getReplacementAmount());
+        setText(additionalPrivateDataInput, txn.getAdditionalPrivateData());
+    }
+
+    /**
+     * Click on submit button
+     */
+    public void submitTransaction() {
+        wait.until(ExpectedConditions.elementToBeClickable(submitButton)).click();
+    }
+
+    /**
+     * Capture response from simulator page and update POJO
+     */
+    public void captureResponse(InteracTransaction txn) {
+        String responseCode = wait.until(ExpectedConditions.visibilityOfElementLocated(responseCodeText)).getText();
+        String rrn = wait.until(ExpectedConditions.visibilityOfElementLocated(rrnText)).getText();
+
+        txn.setResponseCode(responseCode);
+        txn.setRrn(rrn);
+    }
+
+    // --- Utility method ---
+    private void setText(By locator, String value) {
+        if (value != null && !value.isEmpty()) {
+            WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+            element.clear();
+            element.sendKeys(value);
+        }
+    }
+}
+
+---------------------------------------------------------------------------------------------
+
+We’ll break it into 3 parts so it’s easy to follow:
+
+1️⃣ DB Utility Class
+
+Handles DB connection + query.
+
+package utils;
+
+import java.sql.*;
+
+public class DBUtils {
+
+    private static final String DB_URL = "jdbc:oracle:thin:@//host:1521/service";
+    private static final String DB_USER = "your_username";
+    private static final String DB_PASSWORD = "your_password";
+
+    // Get DB Connection
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+    }
+
+    // Close connection safely
+    public static void close(Connection conn, Statement stmt, ResultSet rs) {
+        try { if (rs != null) rs.close(); } catch (Exception e) {}
+        try { if (stmt != null) stmt.close(); } catch (Exception e) {}
+        try { if (conn != null) conn.close(); } catch (Exception e) {}
+    }
+}
+
+2️⃣ POJO (already updated earlier)
+
+We’ll use the InteracTransaction POJO that stores:
+
+Input fields (from Excel)
+
+UI response fields (from LogViewer)
+
+Now we’ll add DB validation step.
+
+3️⃣ DB Validator
+
+This will query jnl_acq table and compare against POJO.
+
+package validators;
+
+import models.InteracTransaction;
+import utils.DBUtils;
+
+import java.sql.*;
+
+public class DBValidator {
+
+    public static boolean validateTransaction(InteracTransaction txn) {
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        boolean isValid = false;
+
+        try {
+            conn = DBUtils.getConnection();
+
+            // SQL: Fetch row using RRN (unique key)
+            String sql = "SELECT rrn, respcode, mti, dialog_protocol, tranlocaldatetime, " +
+                         "stipind, dpantoken, transopenind, applicationidentifier, cardnumber, operationtype " +
+                         "FROM jnl_acq WHERE rrn = ?";
+
+            stmt = conn.prepareStatement(sql);
+            stmt.setString(1, txn.getRrn());  // using RRN from UI response
+            rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                String dbRrn = rs.getString("rrn");
+                String dbRespCode = rs.getString("respcode");
+                String dbMti = rs.getString("mti");
+                String dbDialogProtocol = rs.getString("dialog_protocol");
+                String dbTranLocalDateTime = rs.getString("tranlocaldatetime");
+                String dbStipInd = rs.getString("stipind");
+                String dbDpanToken = rs.getString("dpantoken");
+                String dbTransOpenInd = rs.getString("transopenind");
+                String dbAppIdentifier = rs.getString("applicationidentifier");
+                String dbCardNumber = rs.getString("cardnumber");
+                String dbOperationType = rs.getString("operationtype");
+
+                // ✅ Compare with POJO values
+                System.out.println("🔍 Validating Transaction: " + txn.getTestCaseID());
+                System.out.println("RRN: " + txn.getRrn() + " vs DB: " + dbRrn);
+                System.out.println("ResponseCode: " + txn.getResponseCode() + " vs DB: " + dbRespCode);
+
+                // Simple checks (expand as per need)
+                if (txn.getRrn().equals(dbRrn) &&
+                    txn.getResponseCode().equals(dbRespCode)) {
+                    isValid = true;
+                }
+            } else {
+                System.out.println("❌ No record found in DB for RRN: " + txn.getRrn());
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            DBUtils.close(conn, stmt, rs);
+        }
+
+        return isValid;
+    }
+}
+
+4️⃣ How It Fits Together
+
+Excel → InteracTransaction (POJO)
+
+Selenium → Fill form + capture response (RRN + ResponseCode) → store in POJO
+
+DB Validator → Query DB by RRN → Compare DB vs POJO values
+
+---------------------------------------------------------------------------------------------

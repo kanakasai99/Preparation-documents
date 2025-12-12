@@ -1,0 +1,51 @@
+you said you are resposible for automation testing, so when do you perform manual testing and when do perform automation testing
+In our project, we follow 2–3 week sprints. At the start of the sprint, we go through the user stories and requirements from Jira and focus on test case design. During this time, in parallel, we also work on automating our regression test cases to keep the suite up to date.
+
+Once the development of in-sprint user stories is completed, we move to manual testing. This ensures that all the new functionalities are thoroughly validated against requirements before delivery. Manual testing is our first step here because new features usually need exploratory checks, validation against acceptance criteria, and quick feedback to developers.
+
+After completing manual testing, if we still have buffer time, we start with in-sprint automation of those new user stories. This helps us maintain automation coverage for future sprints. Essentially, manual testing is prioritized for new functionality validation, while automation is prioritized for regression and long-term efficiency.
+
+So, in short:
+
+Manual Testing → When validating new features, exploratory testing, or areas not stable enough for automation.
+
+Automation Testing → For regression test cases, repetitive scenarios, and once manual testing of new stories is completed, we automate them for future reuse.
+
+
+
+🔹 Benefits of Doing Both Manual + Automation
+
+Balanced Coverage
+
+Manual testing covers new, complex, or exploratory scenarios that are not stable enough for automation.
+Automation ensures repetitive regression test cases are executed quickly and reliably.
+
+Faster Feedback
+
+Manual testers give immediate feedback to developers on new features.
+Automation provides continuous feedback through CI/CD pipelines (nightly builds, smoke suites, etc.).
+
+Cost & Resource Efficiency
+No need for separate dedicated teams.
+Each QA can handle functional + automation tasks, making the team more flexible.
+
+Scalability & Maintainability
+
+Manual ensures new features are validated thoroughly.
+Automation builds a regression safety net that grows sprint by sprint.
+
+Improved Quality & Confidence
+
+Manual testing catches unexpected issues through exploratory testing.
+Automation ensures nothing is broken in old functionalities.
+
+Agility in Sprints
+
+Manual testing validates in-sprint deliverables.
+Automation ensures the whole system is stable before release.
+
+
+
+
+
+

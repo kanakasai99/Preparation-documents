@@ -1,0 +1,20 @@
+//input[@name='name'][2]/following-sibling::input[@type='text']--following sibling
+
+//input[@name='name'][2]/following-sibling::input[@type='text']/parent::div[@class='container']--parent
+
+//div[@class='container']/parent::form/child::div/child::input[@name][2]--child
+
+//input[@type='checkbox']/ancestor::tr/preceding-sibling::tr/child::th[4]--ancestor and preceding sibling
+
+//td[text()='UK']/parent::tr/descendant::a--grandchild
+
+//strong[text()='Company Details']/parent::div/following-sibling::div/descendant::input[@type='text']
+
+//*[@id="app"]/div[1]/div[2]/div[2]/div/div[1]/div[2]/form/div[1]/div/div[1]/div/div[2]/div
+
+<div data-v-390abb6d="" class="oxd-autocomplete-wrapper"><div data-v-75e744cd="" data-v-390abb6d="" class="oxd-autocomplete-text-input oxd-autocomplete-text-input--active"><div data-v-75e744cd="" class="oxd-autocomplete-text-input--before"></div><input data-v-75e744cd="" placeholder="Type for hints..."><div data-v-75e744cd="" class="oxd-autocomplete-text-input--after"><!----></div></div><!----><!----></div>
+
+//div[@class='oxd-autocomplete-wrapper']/ancestor::div[3]/following-sibling::div[2]/descendant::div[3]/child::div[@class='oxd-select-wrapper']
+<a class="rhf-nav-link nav-link rhf_border_right" href="https://www.barnesandnoble.com/b/books/_/N-29Z8q8" id="rhfCategoryFlyout_Books" role="button">Books </a>
+
+//h4[contains(text(),'K')]/ancestor::div[@class='sc-evWYkj cRThYq']/descendant::div[@class='min-basic-info-left']/p[2]

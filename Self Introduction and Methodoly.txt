@@ -1,0 +1,43 @@
+Self Introduction
+
+I am Kanaka Sai, I am from hyderabad and i have 3.8 years of experience working in software testing field at TCS. I have extensively worked in areas like manual testing, automation testing, api testing. So i am responsible for performing UI automation using selenium as automation tool where i use java as the programming language. 
+
+I am responsible for both regression test cases automation as well as in sprint user stories automation. I am using hybrid framework where i follow page object model design pattern.
+and for version controlling we are using GIT and for CI/CD automation we are using jenkins.
+
+for parallel execution we are using testng and for test reporting we are using extent reports.
+
+Also I am responsible for peer code review and i am working in the team of three members where i am responsible for collecting weekly test metrics and send it to my team lead.
+
+I have exposure in different tools like postman for api testing, jira for test management, maven for automation.
+
+I have worked in different domains like Ecommerce domain and now currently working in Banking domain. and my project works in hybrid model where combines agile and waterfall model. where we have daily meetings, sprint planning and sprint retrospective
+
+Where Agile is used:
+
+Sprint Planning & Development – We follow Agile ceremonies like sprint planning, daily stand-ups, sprint reviews, and retrospectives.
+Automation in Agile – During each sprint, I automate regression and sanity test cases in parallel with development. We run CI/CD pipelines for quick feedback.
+
+Where Waterfall Model is used:
+
+Project Lifecycle – The project strictly follows the Waterfall model. Each phase (Requirements → Design → Development → Testing) is completed and signed off before the next begins. Once a phase is finished, it is frozen, and no changes are made within the current release.
+Testing Phase (SIT & UAT only) – Testing begins after development is completed. We perform:
+System Integration Testing (SIT): Focused on validating the complete system’s functionality and integration points. Automation is used extensively here using tools like Selenium and TestNG.
+User Acceptance Testing (UAT): After SIT testing, we will proceed to UAT testing to ensure the solution meets the signed-off requirements.
+Requirement Traceability – A Requirement Traceability Matrix (RTM) is maintained to ensure every requirement is mapped to its corresponding test case. This ensures complete validation and alignment with business expectations.
+
+
+
+Types of Test Metrics
+
+1.Process Metrics (how testing is being done)
+
+Test Case Preparation Productivity = No. of test cases designed / effort (hours or days)
+Test Execution Productivity = No. of test cases executed / effort
+
+2.Progress Metrics (how far we have gone)
+
+Test Execution Progress = (No. of test cases executed / total test cases) × 100
+Test Case Pass Rate = (No. of test cases passed / executed) × 100
+Requirement Coverage = (No. of requirements tested / total requirements) × 100
+
